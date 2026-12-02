@@ -6,6 +6,8 @@ editor, and tools. **Catppuccin Mocha** everywhere.
 
 zsh + zinit · starship · zellij · Neovim (LazyVim) · Zed · Ghostty · lazygit · Claude Code
 
+![Ghostty running zellij: Neovim on the left, lazygit and the repo tree on the right, all in Catppuccin Mocha](docs/screenshot.png)
+
 ## Highlights
 
 - **One file to make it yours.** Username, git identity, commit-signing key and checkout path

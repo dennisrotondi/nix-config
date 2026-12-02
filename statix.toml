@@ -1,0 +1,4 @@
+# The modules set one option per line (`system.defaults.dock.autohide = true;`) so that each can
+# carry its own comment on why it's there. Nesting them into attribute sets, as repeated_keys
+# asks, would bury those comments in deep blocks.
+disabled = ["repeated_keys"]
