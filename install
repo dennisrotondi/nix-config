@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+FLAKE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Run as yourself: only darwin-rebuild needs root, and it asks for it below.
+# Under sudo, the `git add` would leave root-owned objects in .git that
+# break later pulls.
+if [[ $EUID -eq 0 ]]; then
+  echo "Run ./install without sudo; it uses sudo itself where needed." >&2
+  exit 1
+fi
+
+cd "$FLAKE_DIR"
+
+# The outputs are named after the user block's username (flake.nix), and this script picks
+# them by $USER: catch a block that's still the template's, or someone else's, before Nix
+# fails with a less helpful "does not provide attribute".
+if ! grep -Eq "^ *username *= *\"$USER\";" flake.nix; then
+  echo "Set username = \"$USER\"; (and your name and email) in the user block of flake.nix first." >&2
+  exit 1
+fi
+
+# Ensure all files are tracked so nix flake can see them
+if git ls-files --others --exclude-standard | grep -q .; then
+  echo "Untracked files detected — staging them for nix flake visibility:"
+  git ls-files --others --exclude-standard
+  git add .
+fi
+
+# Nix may be installed but not on PATH: a non-interactive ssh (`ssh host ./install`) reads only
+# .zshenv, which adds ~/.nix-profile/bin but not the daemon's profile. Load that profile
+# instead of starting the installer again.
+NIX_DAEMON_PROFILE=/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+if ! command -v nix &>/dev/null && [[ -f $NIX_DAEMON_PROFILE ]]; then
+  # shellcheck disable=SC1090
+  . "$NIX_DAEMON_PROFILE"
+fi
+
+install_nix() {
+  if command -v nix &>/dev/null; then
+    echo "nix already installed, skipping."
+    return
+  fi
+  echo "Installing nix via Determinate installer..."
+  curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
+  # Source nix into current shell
+  # shellcheck disable=SC1090
+  . "$NIX_DAEMON_PROFILE"
+}
+
+if [[ "$(uname)" == "Darwin" ]]; then
+  echo "Detected macOS."
+
+  if ! command -v nix &>/dev/null; then
+    echo "nix is not installed. Run the Determinate installer first:"
+    echo "  curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install"
+    echo "Then re-run this script."
+    exit 1
+  fi
+
+  if command -v darwin-rebuild &>/dev/null; then
+    echo "nix-darwin already bootstrapped — running darwin-rebuild switch..."
+    sudo darwin-rebuild switch --flake "${FLAKE_DIR}#${USER}-macbook"
+  else
+    echo "Bootstrapping nix-darwin for the first time (requires sudo)..."
+    sudo -H nix \
+      --extra-experimental-features "nix-command flakes" \
+      run nix-darwin \
+      -- switch --flake "${FLAKE_DIR}#${USER}-macbook"
+  fi
+
+else
+  echo "Detected Linux."
+  install_nix
+
+  echo "Applying home-manager configuration..."
+  HM_CONFIG="$USER"
+  [[ "$(uname -m)" == "aarch64" ]] && HM_CONFIG="$USER-aarch64"
+  nix run home-manager/release-26.05 -- switch --flake "${FLAKE_DIR}#${HM_CONFIG}"
+
+  # Set zsh as the default shell if not already
+  ZSH_PATH="$(command -v zsh 2>/dev/null || true)"
+  if [[ -n "$ZSH_PATH" && "$SHELL" != "$ZSH_PATH" ]]; then
+    echo "Setting zsh as default shell..."
+    if ! grep -qxF "$ZSH_PATH" /etc/shells 2>/dev/null; then
+      echo "$ZSH_PATH" | sudo tee -a /etc/shells
+    fi
+    chsh -s "$ZSH_PATH"
+  fi
+fi
+
+echo ""
+echo "Done."

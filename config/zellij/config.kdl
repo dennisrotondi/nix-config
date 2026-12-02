@@ -1,0 +1,362 @@
+// Zellij config — same Ctrl+w keybindings as Zed (vim mode)
+//
+// Pane operations: Ctrl+w → pane mode (one-shot, returns to normal)
+//   Ctrl+w h/j/k/l  = focus pane        (same as Zed)
+//   Ctrl+w v         = split right       (same as Zed)
+//   Ctrl+w s         = split down        (same as Zed)
+//   Ctrl+w c / q     = close pane        (same as Zed)
+//   Ctrl+w w         = cycle pane focus  (same as Zed)
+//   Ctrl+w H/J/K/L   = move pane         (same as Zed)
+//   Ctrl+w _         = zoom/fullscreen   (same as Zed)
+//   Ctrl+w =         = equalize sizes    (same as Zed)
+//
+// Tabs: Alt+1-9, Alt+t, Alt+g
+// Session: Alt+s  |  Detach: Alt+d  |  Scroll: Alt+u
+// Nested sessions: Alt+s k = ascend to outer, Alt+s j = descend into inner,
+//   Alt+s h/l = previous/next tab (repeatable, Esc to leave),
+//   Alt+s f = toggle the inner session zoomed to the whole screen
+
+keybinds clear-defaults=true {
+    normal {
+        bind "PageUp" { SwitchToMode "scroll"; }
+        // Tab management (Alt — no Ctrl+w equivalent)
+        bind "Alt t" { NewTab; }
+        bind "Alt d" { Detach; }
+        bind "Alt r" { SwitchToMode "renametab"; TabNameInput 0; }
+        bind "Alt s" { SwitchToMode "session"; }
+        bind "Alt u" { SwitchToMode "scroll"; }
+    }
+    locked {
+        bind "Ctrl g" { SwitchToMode "normal"; }
+    }
+    // ── Pane mode — entered with Ctrl+w (mirrors Zed vim Ctrl+w) ──
+    pane {
+        // Focus pane — Ctrl+w h/j/k/l
+        bind "h" { MoveFocus "left"; SwitchToMode "normal"; }
+        bind "j" { MoveFocus "down"; SwitchToMode "normal"; }
+        bind "k" { MoveFocus "up"; SwitchToMode "normal"; }
+        bind "l" { MoveFocus "right"; SwitchToMode "normal"; }
+        bind "Ctrl h" { MoveFocus "left"; SwitchToMode "normal"; }
+        bind "Ctrl j" { MoveFocus "down"; SwitchToMode "normal"; }
+        bind "Ctrl k" { MoveFocus "up"; SwitchToMode "normal"; }
+        bind "Ctrl l" { MoveFocus "right"; SwitchToMode "normal"; }
+        bind "left" { MoveFocus "left"; SwitchToMode "normal"; }
+        bind "down" { MoveFocus "down"; SwitchToMode "normal"; }
+        bind "up" { MoveFocus "up"; SwitchToMode "normal"; }
+        bind "right" { MoveFocus "right"; SwitchToMode "normal"; }
+        // Split — Ctrl+w v (right) / Ctrl+w s (down)
+        bind "v" { NewPane "right"; SwitchToMode "normal"; }
+        bind "Ctrl v" { NewPane "right"; SwitchToMode "normal"; }
+        bind "s" { NewPane "down"; SwitchToMode "normal"; }
+        bind "S" { NewPane "down"; SwitchToMode "normal"; }
+        bind "Ctrl s" { NewPane "down"; SwitchToMode "normal"; }
+        // Close — Ctrl+w c / Ctrl+w q
+        bind "c" { CloseFocus; SwitchToMode "normal"; }
+        bind "q" { CloseFocus; SwitchToMode "normal"; }
+        bind "Ctrl c" { CloseFocus; SwitchToMode "normal"; }
+        bind "Ctrl q" { CloseFocus; SwitchToMode "normal"; }
+        // Cycle focus — Ctrl+w w / Ctrl+w Ctrl+w
+        bind "w" { SwitchFocus; SwitchToMode "normal"; }
+        bind "Ctrl w" { SwitchFocus; SwitchToMode "normal"; }
+        // Previous pane — Ctrl+w p
+        bind "p" { SwitchFocus; }
+        bind "Ctrl p" { SwitchFocus; }
+        // Move pane — Ctrl+w H/J/K/L
+        bind "H" { MovePane "left"; SwitchToMode "normal"; }
+        bind "J" { MovePane "down"; SwitchToMode "normal"; }
+        bind "K" { MovePane "up"; SwitchToMode "normal"; }
+        bind "L" { MovePane "right"; SwitchToMode "normal"; }
+        // Swap — Ctrl+w x
+        bind "x" { CloseFocus; SwitchToMode "normal"; }
+        // Resize — Ctrl+w >/</-/+ (stays in pane mode for repeated resize)
+        bind ">" { Resize "Increase right"; }
+        bind "<" { Resize "Increase left"; }
+        bind "+" { Resize "Increase up"; }
+        bind "-" { Resize "Increase down"; }
+        // Equalize — Ctrl+w =
+        bind "=" { Resize "Increase"; SwitchToMode "normal"; }
+        // Fullscreen/zoom — Ctrl+w _
+        bind "_" { ToggleFocusFullscreen; SwitchToMode "normal"; }
+        // Float — Ctrl+w z (zellij-specific)
+        bind "z" { TogglePaneEmbedOrFloating; SwitchToMode "normal"; }
+        bind "f" { ToggleFloatingPanes; SwitchToMode "normal"; }
+        // New pane — Ctrl+w n
+        bind "n" { NewPane; SwitchToMode "normal"; }
+        // Rename pane
+        bind "r" { SwitchToMode "renamepane"; PaneNameInput 0; }
+        // Pin pane
+        bind "i" { TogglePanePinned; SwitchToMode "normal"; }
+        // Close all other — Ctrl+w o
+        bind "o" { TogglePaneFrames; SwitchToMode "normal"; }
+        // Cancel
+        bind "esc" { SwitchToMode "normal"; }
+    }
+    tab {
+        bind "left" { GoToPreviousTab; }
+        bind "down" { GoToNextTab; }
+        bind "up" { GoToPreviousTab; }
+        bind "right" { GoToNextTab; }
+        bind "1" { GoToTab 1; SwitchToMode "normal"; }
+        bind "2" { GoToTab 2; SwitchToMode "normal"; }
+        bind "3" { GoToTab 3; SwitchToMode "normal"; }
+        bind "4" { GoToTab 4; SwitchToMode "normal"; }
+        bind "5" { GoToTab 5; SwitchToMode "normal"; }
+        bind "6" { GoToTab 6; SwitchToMode "normal"; }
+        bind "7" { GoToTab 7; SwitchToMode "normal"; }
+        bind "8" { GoToTab 8; SwitchToMode "normal"; }
+        bind "9" { GoToTab 9; SwitchToMode "normal"; }
+        bind "[" { BreakPaneLeft; SwitchToMode "normal"; }
+        bind "]" { BreakPaneRight; SwitchToMode "normal"; }
+        bind "b" { BreakPane; SwitchToMode "normal"; }
+        bind "h" { GoToPreviousTab; }
+        bind "j" { GoToNextTab; }
+        bind "k" { GoToPreviousTab; }
+        bind "l" { GoToNextTab; }
+        bind "n" { NewTab; SwitchToMode "normal"; }
+        bind "r" { SwitchToMode "renametab"; TabNameInput 0; }
+        bind "s" { ToggleActiveSyncTab; SwitchToMode "normal"; }
+        bind "Ctrl t" { SwitchToMode "normal"; }
+        bind "x" { CloseTab; SwitchToMode "normal"; }
+        bind "tab" { ToggleTab; }
+    }
+    resize {
+        bind "left" { Resize "Increase left"; }
+        bind "down" { Resize "Increase down"; }
+        bind "up" { Resize "Increase up"; }
+        bind "right" { Resize "Increase right"; }
+        bind "+" { Resize "Increase"; }
+        bind "-" { Resize "Decrease"; }
+        bind "=" { Resize "Increase"; }
+        bind "H" { Resize "Decrease left"; }
+        bind "J" { Resize "Decrease down"; }
+        bind "K" { Resize "Decrease up"; }
+        bind "L" { Resize "Decrease right"; }
+        bind "h" { Resize "Increase left"; }
+        bind "j" { Resize "Increase down"; }
+        bind "k" { Resize "Increase up"; }
+        bind "l" { Resize "Increase right"; }
+        bind "Ctrl n" { SwitchToMode "normal"; }
+    }
+    move {
+        bind "left" { MovePane "left"; }
+        bind "down" { MovePane "down"; }
+        bind "up" { MovePane "up"; }
+        bind "right" { MovePane "right"; }
+        bind "h" { MovePane "left"; }
+        bind "Alt m" { SwitchToMode "normal"; }
+        bind "j" { MovePane "down"; }
+        bind "k" { MovePane "up"; }
+        bind "l" { MovePane "right"; }
+        bind "n" { MovePane; }
+        bind "p" { MovePaneBackwards; }
+        bind "tab" { MovePane; }
+    }
+    scroll {
+        bind "/" { SwitchToMode "entersearch"; SearchInput 0; }
+        bind "G" { ScrollToBottom; }
+        bind "Ctrl d" { HalfPageScrollDown; }
+        bind "e" { EditScrollback; SwitchToMode "normal"; }
+        bind "g" { ScrollToTop; }
+        bind "s" { SwitchToMode "entersearch"; SearchInput 0; }
+        bind "Ctrl u" { HalfPageScrollUp; }
+    }
+    search {
+        bind "N" { Search "up"; }
+        bind "c" { SearchToggleOption "CaseSensitivity"; }
+        bind "n" { Search "down"; }
+        bind "o" { SearchToggleOption "WholeWord"; }
+        bind "p" { Search "up"; }
+        bind "w" { SearchToggleOption "Wrap"; }
+        bind "enter" { Search "down"; }
+    }
+    session {
+        bind "a" {
+            LaunchOrFocusPlugin "zellij:about" {
+                floating true
+                move_to_focused_tab true
+            }
+            SwitchToMode "normal"
+        }
+        bind "c" {
+            LaunchOrFocusPlugin "configuration" {
+                floating true
+                move_to_focused_tab true
+            }
+            SwitchToMode "normal"
+        }
+        bind "Ctrl o" { SwitchToMode "normal"; }
+        // Nested sessions (zellij 0.45+, e.g. ssh into a server running zellij).
+        // Up/out (k) = ascend to the outer session, down/in (j) = descend into
+        // the zellij in the focused pane. Descend runs in the outer session and
+        // ascend in the inner one (it gets the keys while descended); both read
+        // this file, so Alt+s then k/j works at every level.
+        bind "k" { FocusHostSession; SwitchToMode "normal"; }
+        bind "j" { FocusGuestSession; SwitchToMode "normal"; }
+        // h/l = previous/next tab of whichever session has the keys, vim-style. They stay in
+        // session mode, like h/l in tab mode, so you can step across several tabs and then
+        // j/k between sessions without pressing Alt+s again.
+        bind "h" { GoToPreviousTab; }
+        bind "l" { GoToNextTab; }
+        // Zoom (zellij's default key), by hand now that nested_session_handling doesn't. Like
+        // ascend, it runs in the inner session.
+        bind "f" { ToggleHostFullscreen; SwitchToMode "normal"; }
+        bind "p" {
+            LaunchOrFocusPlugin "plugin-manager" {
+                floating true
+                move_to_focused_tab true
+            }
+            SwitchToMode "normal"
+        }
+        bind "s" {
+            LaunchOrFocusPlugin "zellij:share" {
+                floating true
+                move_to_focused_tab true
+            }
+            SwitchToMode "normal"
+        }
+        bind "w" {
+            LaunchOrFocusPlugin "session-manager" {
+                floating true
+                move_to_focused_tab true
+            }
+            SwitchToMode "normal"
+        }
+    }
+    // ── Global keybindings ──
+    shared_except "locked" {
+        bind "Ctrl g" { SwitchToMode "locked"; }
+        bind "Ctrl q" { Quit; }
+        bind "Alt 1" { GoToTab 1; }
+        bind "Alt 2" { GoToTab 2; }
+        bind "Alt 3" { GoToTab 3; }
+        bind "Alt 4" { GoToTab 4; }
+        bind "Alt 5" { GoToTab 5; }
+        bind "Alt 6" { GoToTab 6; }
+        bind "Alt 7" { GoToTab 7; }
+        bind "Alt 8" { GoToTab 8; }
+        bind "Alt 9" { GoToTab 9; }
+    }
+    shared_except "locked" "pane" {
+        bind "Ctrl w" { SwitchToMode "pane"; }
+    }
+    shared_except "locked" "tab" {
+        bind "Alt g" { SwitchToMode "tab"; }
+    }
+    shared_except "locked" "resize" {
+        bind "Alt e" { SwitchToMode "resize"; }
+    }
+    shared_except "locked" "move" {
+        bind "Alt m" { SwitchToMode "move"; }
+    }
+    shared_except "locked" "session" {
+    }
+    shared_except "locked" "scroll" "search" "tmux" {
+        bind "Ctrl b" { SwitchToMode "tmux"; }
+    }
+    shared_except "locked" "scroll" "search" {
+    }
+    // Sub-mode navigation (Alt for quick pane switch while in tab/resize/move modes)
+    shared_except "normal" "locked" {
+        bind "Alt h" { MoveFocusOrTab "left"; }
+        bind "Alt j" { MoveFocus "down"; }
+        bind "Alt k" { MoveFocus "up"; }
+        bind "Alt l" { MoveFocusOrTab "right"; }
+        bind "Alt f" { ToggleFloatingPanes; }
+    }
+    shared_except "normal" "locked" "entersearch" "renamepane" {
+        bind "esc" { SwitchToMode "normal"; }
+    }
+    shared_except "normal" "locked" "entersearch" "search" {
+        bind "enter" { SwitchToMode "normal"; }
+    }
+    shared_among "scroll" "search" {
+        bind "PageDown" { PageScrollDown; }
+        bind "PageUp" { PageScrollUp; }
+        bind "left" { PageScrollUp; }
+        bind "down" { ScrollDown; }
+        bind "up" { ScrollUp; }
+        bind "right" { PageScrollDown; }
+        bind "Ctrl b" { PageScrollUp; }
+        bind "Ctrl c" { ScrollToBottom; SwitchToMode "normal"; }
+        bind "d" { HalfPageScrollDown; }
+        bind "Ctrl f" { PageScrollDown; }
+        bind "h" { PageScrollUp; }
+        bind "j" { ScrollDown; }
+        bind "k" { ScrollUp; }
+        bind "l" { PageScrollDown; }
+        bind "u" { HalfPageScrollUp; }
+    }
+    shared_among "scroll" "session" {
+        bind "q" { SwitchToMode "normal"; }
+    }
+    entersearch {
+        bind "Ctrl c" { SwitchToMode "scroll"; }
+        bind "esc" { SwitchToMode "scroll"; }
+        bind "enter" { SwitchToMode "search"; }
+    }
+    shared_among "renametab" "renamepane" {
+        bind "Ctrl c" { SwitchToMode "normal"; }
+    }
+    renamepane {
+        bind "esc" { UndoRenamePane; SwitchToMode "pane"; }
+    }
+    shared_among "session" "tmux" {
+        bind "d" { Detach; }
+    }
+    tmux {
+        bind "left" { MoveFocus "left"; SwitchToMode "normal"; }
+        bind "down" { MoveFocus "down"; SwitchToMode "normal"; }
+        bind "up" { MoveFocus "up"; SwitchToMode "normal"; }
+        bind "right" { MoveFocus "right"; SwitchToMode "normal"; }
+        bind "space" { NextSwapLayout; }
+        bind "\"" { NewPane "down"; SwitchToMode "normal"; }
+        bind "%" { NewPane "right"; SwitchToMode "normal"; }
+        bind "," { SwitchToMode "renametab"; }
+        bind "[" { SwitchToMode "scroll"; }
+        bind "Ctrl b" { Write 2; SwitchToMode "normal"; }
+        bind "c" { NewTab; SwitchToMode "normal"; }
+        bind "h" { MoveFocus "left"; SwitchToMode "normal"; }
+        bind "j" { MoveFocus "down"; SwitchToMode "normal"; }
+        bind "k" { MoveFocus "up"; SwitchToMode "normal"; }
+        bind "l" { MoveFocus "right"; SwitchToMode "normal"; }
+        bind "n" { GoToNextTab; SwitchToMode "normal"; }
+        bind "o" { FocusNextPane; }
+        bind "p" { GoToPreviousTab; SwitchToMode "normal"; }
+        bind "x" { CloseFocus; SwitchToMode "normal"; }
+        bind "z" { ToggleFocusFullscreen; SwitchToMode "normal"; }
+    }
+}
+
+plugins {
+    about location="zellij:about"
+    compact-bar location="zellij:compact-bar"
+    configuration location="zellij:configuration"
+    filepicker location="zellij:strider" {
+        cwd "/"
+    }
+    plugin-manager location="zellij:plugin-manager"
+    session-manager location="zellij:session-manager"
+    // Not `classic true`: the default bar already shows the nested session hints
+    // ("Ascend: …" / "Descend: …"), and classic only changes the colours.
+    status-bar location="zellij:status-bar"
+    strider location="zellij:strider"
+    tab-bar location="zellij:tab-bar"
+    welcome-screen location="zellij:session-manager" {
+        welcome_screen true
+    }
+}
+
+theme "catppuccin-mocha"
+default_layout "default"
+pane_frames false
+mouse_mode true
+copy_on_select true
+on_force_close "detach"
+// A zellij started in a pane (ssh into a server) gets the keys while its pane has focus, without
+// zooming it to the whole screen (Alt+s f) and without the "Nested Zellij session detected"
+// popup that asked every time
+nested_session_handling "descend"
+scroll_buffer_size 10000
+show_startup_tips false
+// $SHELL may still be bash (e.g. a shared account) — open panes in zsh anyway
+default_shell "zsh"

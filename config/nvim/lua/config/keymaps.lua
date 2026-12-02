@@ -1,0 +1,5 @@
+-- Keymaps loaded on VeryLazy event
+-- LazyVim defaults: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
+--
+-- Empty on purpose: stock LazyVim keys, the same on macOS and Linux.
+-- Press Space and wait for which-key, or <leader>sk to search every keymap.

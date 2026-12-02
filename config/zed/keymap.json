@@ -1,0 +1,23 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  {
+    "context": "ProjectPanel",
+    "bindings": {
+      "escape": "workspace::ToggleLeftDock"
+    }
+  },
+  {
+    // Not restricted to `extension==tex`: that context doesn't apply while the terminal has focus.
+    "context": "Workspace",
+    "bindings": {
+      "shift shift": ["task::Spawn", { "task_name": "forward_search" }],
+      "shift-f5": ["task::Spawn", { "task_name": "latexmk_view" }]
+    }
+  }
+]

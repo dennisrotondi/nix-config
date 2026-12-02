@@ -1,0 +1,141 @@
+# starship.toml — Catppuccin Mocha
+# https://starship.rs/config/
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+palette = "catppuccin_mocha"
+
+[palettes.catppuccin_mocha]
+blue    = "#89b4fa"
+cyan    = "#89dceb"
+green   = "#a6e3a1"
+magenta = "#cba6f7"
+orange  = "#fab387"
+red     = "#f38ba8"
+yellow  = "#f9e2af"
+fg      = "#cdd6f4"
+fg_dark = "#bac2de"
+comment = "#6c7086"
+
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$python\
+$nodejs\
+$rust\
+$golang\
+$nix_shell\
+$container\
+$jobs\
+$cmd_duration\
+$line_break\
+$character"""
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol   = "[❯](bold red)"
+vimcmd_symbol  = "[❮](bold magenta)"
+
+[directory]
+style             = "bold blue"
+truncation_length = 5
+truncate_to_repo  = false
+read_only         = " 󰌾"
+
+# Only shown on SSH or when root
+[username]
+format      = "[$user]($style)@"
+style_user  = "fg"
+style_root  = "bold red"
+show_always = false
+
+[hostname]
+format   = "[$hostname]($style) "
+style    = "bold comment"
+ssh_only = true
+
+[git_branch]
+format = " [$symbol$branch]($style)"
+symbol = " "
+style  = "bold magenta"
+
+# Shows REBASING · MERGING · CHERRY-PICKING etc.
+[git_state]
+format = " [$state( $progress_current/$progress_total)](bold red)"
+
+[git_status]
+format     = "[$all_status$ahead_behind]($style) "
+style      = "bold red"
+ahead      = "⇡${count}"
+behind     = "⇣${count}"
+diverged   = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked  = "?"
+stashed    = "󰏗 "
+modified   = "!"
+staged     = "+"
+renamed    = "»"
+deleted    = "✘"
+conflicted = "="
+
+[cmd_duration]
+min_time = 2000
+format   = " [$duration](bold yellow)"
+
+[python]
+format            = " [$symbol$version]($style)"
+symbol            = " "
+style             = "bold yellow"
+python_binary     = ["python3", "python"]
+detect_extensions = ["py"]
+detect_files      = ["pyproject.toml", "requirements.txt", ".python-version", "setup.py"]
+
+[nodejs]
+format            = " [$symbol$version]($style)"
+symbol            = " "
+style             = "bold green"
+detect_extensions = ["js", "mjs", "cjs", "ts", "mts", "cts"]
+detect_files      = ["package.json", ".nvmrc", ".node-version"]
+
+[rust]
+format            = " [$symbol$version]($style)"
+symbol            = " "
+style             = "bold orange"
+detect_extensions = ["rs"]
+detect_files      = ["Cargo.toml"]
+
+[golang]
+format            = " [$symbol$version]($style)"
+symbol            = "󰟓 "
+style             = "bold cyan"
+detect_extensions = ["go"]
+detect_files      = ["go.mod", "go.sum"]
+
+[nix_shell]
+format = " [$symbol$state( \\($name\\))]($style)"
+symbol = " "
+style  = "bold cyan"
+
+# Shown when inside a Docker / dev container
+[container]
+format = " [$symbol \\[$name\\]]($style)"
+style  = "bold comment"
+
+# Background jobs counter
+[jobs]
+format    = " [$symbol$number]($style)"
+symbol    = "󰏤 "
+style     = "bold comment"
+threshold = 1
+
+[package]
+disabled = true
+
+[aws]
+disabled = true
+
+[gcloud]
+disabled = true
